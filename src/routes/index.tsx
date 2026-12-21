@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bitcoin, Check, ChevronLeft, ChevronRight, Headset, Landmark } from "lucide-react";
+import { Bitcoin, Check, ChevronLeft, ChevronRight, Headset } from "lucide-react";
 import { useState } from "react";
 
+import bankAsset from "@/assets/bank-building.png.asset.json";
 import walletAsset from "@/assets/deposit-wallet.png.asset.json";
 import wavesAsset from "@/assets/deposit-waves.png.asset.json";
 
@@ -32,27 +33,25 @@ const methods = [
     id: "crypto",
     title: "Crypto",
     description: "Deposit via cryptocurrency",
-    Icon: Bitcoin,
-    iconClass: "bg-bitcoin",
+    image: null,
   },
   {
     id: "banking",
     title: "Banking",
     description: "Deposit via bank transfer",
-    Icon: Landmark,
-    iconClass: "bg-bank",
+    image: bankAsset.url,
   },
-] as const satisfies ReadonlyArray<{ id: Method } & Record<string, unknown>>;
+] satisfies ReadonlyArray<{ id: Method; image: string | null } & Record<string, unknown>>;
 
 const continueClass =
-  "relative mt-10 flex h-14 w-full items-center justify-center gap-3 rounded-full bg-primary text-xl font-semibold text-primary-foreground";
+  "relative mt-6 flex h-14 w-full shrink-0 items-center justify-center gap-3 rounded-full bg-primary text-xl font-semibold text-primary-foreground";
 
 function DepositPage() {
   const [selected, setSelected] = useState<Method>("crypto");
 
   return (
-    <div className="min-h-screen bg-background">
-      <main className="relative mx-auto flex min-h-screen w-full max-w-md flex-col overflow-hidden bg-background px-5 pb-28 pt-4 text-foreground">
+    <div className="bg-background">
+      <main className="relative mx-auto flex h-dvh min-h-[560px] w-full max-w-md flex-col overflow-hidden bg-background px-5 pb-6 pt-4 text-foreground">
         <img
           src={wavesAsset.url}
           alt=""
@@ -85,18 +84,18 @@ function DepositPage() {
           height={1278}
           loading="eager"
           fetchPriority="high"
-          className="relative mx-auto mt-4 h-auto w-3/5"
+          className="relative mx-auto mt-3 min-h-0 w-full max-h-60 flex-1 object-contain"
         />
 
-        <div className="relative mt-4 text-center">
+        <div className="relative mt-3 text-center">
           <h2 className="text-2xl font-semibold">Choose Deposit Method</h2>
-          <p className="mt-2 text-base text-muted-foreground">
+          <p className="mt-1 text-base text-muted-foreground">
             Select how you want to deposit funds
           </p>
         </div>
 
-        <div role="radiogroup" aria-label="Deposit method" className="relative mt-7 space-y-4">
-          {methods.map(({ id, title, description, Icon, iconClass }) => {
+        <div role="radiogroup" aria-label="Deposit method" className="relative mt-5 space-y-3">
+          {methods.map(({ id, title, description, image }) => {
             const active = selected === id;
             return (
               <button
@@ -105,15 +104,17 @@ function DepositPage() {
                 role="radio"
                 aria-checked={active}
                 onClick={() => setSelected(id)}
-                className={`grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-3xl border-2 bg-card px-5 py-5 text-left ${
+                className={`grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-3xl border-2 bg-card px-5 py-4 text-left ${
                   active ? "border-primary" : "border-border"
                 }`}
               >
-                <span
-                  className={`flex size-14 shrink-0 items-center justify-center rounded-full text-foreground ${iconClass}`}
-                >
-                  <Icon className="size-8" strokeWidth={2.5} />
-                </span>
+                {image ? (
+                  <img src={image} alt="" className="size-14 shrink-0 object-contain" />
+                ) : (
+                  <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-bitcoin text-foreground">
+                    <Bitcoin className="size-8" strokeWidth={2.5} />
+                  </span>
+                )}
                 <span className="min-w-0">
                   <span className="block truncate text-xl font-semibold">{title}</span>
                   <span className="mt-1 block truncate text-sm text-muted-foreground">

@@ -16,6 +16,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { useState, type ReactNode } from "react";
 
 import walletAsset from "@/assets/deposit-wallet.png.asset.json";
+import wavesAsset from "@/assets/deposit-waves.png.asset.json";
 
 const title = "Deposit Crypto — USDT";
 const description = "Send USDT to your wallet address and submit your deposit order.";
@@ -82,17 +83,17 @@ function Step({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-3xl border-2 border-border bg-card p-4">
+    <section className="rounded-3xl border-2 border-border bg-card p-3">
       <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
         <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-base font-bold text-primary-foreground">
           {number}
         </span>
         <div className="min-w-0">
-          <h3 className="text-lg font-semibold leading-tight">{heading}</h3>
-          {hint ? <p className="mt-1 text-sm text-muted-foreground">{hint}</p> : null}
+          <h3 className="text-base font-semibold leading-tight">{heading}</h3>
+          {hint ? <p className="truncate text-xs text-muted-foreground">{hint}</p> : null}
         </div>
       </div>
-      <div className="mt-3">{children}</div>
+      <div className="mt-2">{children}</div>
     </section>
   );
 }
@@ -104,9 +105,15 @@ function CryptoDepositPage() {
   const address = networks.find((n) => n.id === networkId)?.address ?? "";
 
   return (
-    <div className="min-h-screen bg-background">
-      <main className="mx-auto flex min-h-screen w-full max-w-md flex-col bg-background px-4 pb-8 pt-4 text-foreground">
-        <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+    <div className="bg-background">
+      <main className="relative mx-auto flex h-dvh min-h-[610px] w-full max-w-md flex-col overflow-hidden bg-background px-4 pb-3 pt-3 text-foreground">
+        <img
+          src={wavesAsset.url}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full select-none"
+        />
+        <header className="relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
           <Link
             to="/"
             aria-label="Back"
@@ -124,7 +131,7 @@ function CryptoDepositPage() {
           </button>
         </header>
 
-        <div className="mt-2 grid grid-cols-[2fr_3fr] items-center gap-3">
+        <div className="relative mt-1 grid min-h-0 flex-1 grid-cols-[2fr_3fr] items-center gap-3">
           <img
             src={walletAsset.url}
             alt="Wallet with a coin and a deposit arrow"
@@ -132,19 +139,19 @@ function CryptoDepositPage() {
             height={1278}
             loading="eager"
             fetchPriority="high"
-            className="h-auto w-full"
+            className="h-full max-h-36 min-h-0 w-full object-contain"
           />
           <div className="min-w-0">
             <h2 className="text-2xl font-bold leading-tight">
               Deposit <span className="text-primary">Crypto</span>
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="mt-1 text-xs text-muted-foreground">
               Send USDT to your wallet address below and submit your deposit order.
             </p>
           </div>
         </div>
 
-        <form className="mt-3 space-y-3" onSubmit={(event) => event.preventDefault()}>
+        <form className="relative mt-1 shrink-0 space-y-2" onSubmit={(event) => event.preventDefault()}>
           <Step
             number={1}
             heading="Select Network"
@@ -160,7 +167,7 @@ function CryptoDepositPage() {
                     role="radio"
                     aria-checked={active}
                     onClick={() => setNetworkId(id)}
-                    className={`relative flex h-12 items-center justify-center gap-1.5 rounded-2xl border-2 bg-background text-sm font-medium ${
+                    className={`relative flex h-11 items-center justify-center gap-1.5 rounded-2xl border-2 bg-background text-sm font-medium ${
                       active ? "border-primary" : "border-border"
                     }`}
                   >
@@ -180,11 +187,11 @@ function CryptoDepositPage() {
           <Step number={2} heading="Deposit Address" hint="Send USDT to the address below.">
             <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
               <div className="shrink-0 rounded-2xl border-2 border-primary bg-qr p-2">
-                <QRCodeSVG value={address} size={96} role="img" aria-label="Deposit address QR code" />
+                <QRCodeSVG value={address} size={80} role="img" aria-label="Deposit address QR code" />
               </div>
-              <div className="min-w-0 space-y-3">
-                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-2xl border-2 border-border bg-background px-3 py-2.5">
-                  <span data-testid="deposit-address" className="min-w-0 break-all text-sm">
+              <div className="min-w-0 space-y-2">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-2xl border-2 border-border bg-background px-3 py-2">
+                  <span data-testid="deposit-address" className="min-w-0 break-all text-xs">
                     {address}
                   </span>
                   <button
@@ -209,7 +216,7 @@ function CryptoDepositPage() {
 
           <Step number={3} heading="Enter Deposit Details">
             <div className="space-y-2">
-              <label className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-3 rounded-2xl border-2 border-border bg-background px-3 py-3">
+              <label className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-2 rounded-2xl border-2 border-border bg-background px-3 py-2">
                 <Coins className="size-5 shrink-0 text-primary" />
                 <span className="text-sm font-medium">Amount (USDT)</span>
                 <input
@@ -217,17 +224,17 @@ function CryptoDepositPage() {
                   value={amount}
                   onChange={(event) => setAmount(event.target.value)}
                   placeholder="Enter amount"
-                  className="min-w-0 bg-transparent text-right text-sm outline-hidden placeholder:text-muted-foreground"
+                  className="min-w-0 bg-transparent text-right text-xs outline-hidden placeholder:text-muted-foreground"
                 />
               </label>
-              <label className="grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border-2 border-border bg-background px-3 py-3">
+              <label className="grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-2 rounded-2xl border-2 border-border bg-background px-3 py-2">
                 <Hash className="size-5 shrink-0 text-primary" />
                 <span className="text-sm font-medium">Transaction ID (TxID)</span>
                 <input
                   value={txId}
                   onChange={(event) => setTxId(event.target.value)}
                   placeholder="Enter transaction hash"
-                  className="min-w-0 bg-transparent text-right text-sm outline-hidden placeholder:text-muted-foreground"
+                  className="min-w-0 bg-transparent text-right text-xs outline-hidden placeholder:text-muted-foreground"
                 />
                 <Info className="size-5 shrink-0 text-muted-foreground" />
               </label>
@@ -236,15 +243,15 @@ function CryptoDepositPage() {
 
           <button
             type="submit"
-            className="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-primary text-xl font-semibold text-primary-foreground"
+            className="flex h-12 w-full items-center justify-center gap-3 rounded-full bg-primary text-lg font-semibold text-primary-foreground"
           >
             <Send className="size-6" />
             Submit Order
           </button>
         </form>
 
-        <p className="mt-3 flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
-          <ShieldCheck className="size-5 shrink-0 text-primary" />
+        <p className="relative mt-2 flex shrink-0 items-center justify-center gap-2 text-center text-xs text-muted-foreground">
+          <ShieldCheck className="size-4 shrink-0 text-primary" />
           Your deposit will be manually confirmed by our team.
         </p>
       </main>
