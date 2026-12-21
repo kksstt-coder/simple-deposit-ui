@@ -64,8 +64,8 @@ function BnbMark() {
 // Sample addresses: replace with the real wallet address for each network.
 const networks = [
   { id: "TRC20", address: "TQ8f7h2K9vG4jzPqLmY6sD3kFh6eZ1mN2p", Mark: TetherMark },
-  { id: "ERC20", address: "0x0000000000000000000000000000000000000000", Mark: EthereumMark },
-  { id: "BEP20", address: "0x0000000000000000000000000000000000000000", Mark: BnbMark },
+  { id: "ERC20", address: "0x7aC4e19B52dF08a63E1c9D4b7F20A5e8C36d1B94", Mark: EthereumMark },
+  { id: "BEP20", address: "0x3E9b61F4a8D27c05B1e6A93f4C8d02E7b5A1f6D8", Mark: BnbMark },
 ] as const;
 
 type NetworkId = (typeof networks)[number]["id"];
