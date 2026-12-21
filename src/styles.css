@@ -60,6 +60,9 @@
   --color-ring: var(--ring);
   --color-bitcoin: var(--bitcoin);
   --color-bank: var(--bank);
+  --color-tether: var(--tether);
+  --color-ethereum: var(--ethereum);
+  --color-qr: var(--qr);
   --color-ring-offset-background: var(--background);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -100,6 +103,9 @@
   --ring: oklch(0.83 0.16 86);
   --bitcoin: oklch(0.77 0.17 65);
   --bank: oklch(0.5 0.23 262);
+  --tether: oklch(0.7 0.14 165);
+  --ethereum: oklch(0.62 0.17 275);
+  --qr: oklch(1 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);

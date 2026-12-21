@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Bitcoin, Check, ChevronLeft, ChevronRight, Headset, Landmark } from "lucide-react";
 import { useState } from "react";
 
@@ -43,6 +43,9 @@ const methods = [
     iconClass: "bg-bank",
   },
 ] as const satisfies ReadonlyArray<{ id: Method } & Record<string, unknown>>;
+
+const continueClass =
+  "relative mt-10 flex h-14 w-full items-center justify-center gap-3 rounded-full bg-primary text-xl font-semibold text-primary-foreground";
 
 function DepositPage() {
   const [selected, setSelected] = useState<Method>("crypto");
@@ -129,13 +132,17 @@ function DepositPage() {
           })}
         </div>
 
-        <button
-          type="button"
-          className="relative mt-10 flex h-14 w-full items-center justify-center gap-3 rounded-full bg-primary text-xl font-semibold text-primary-foreground"
-        >
-          Continue
-          <ChevronRight className="size-6" strokeWidth={3} />
-        </button>
+        {selected === "crypto" ? (
+          <Link to="/deposit/crypto" className={continueClass}>
+            Continue
+            <ChevronRight className="size-6" strokeWidth={3} />
+          </Link>
+        ) : (
+          <button type="button" className={continueClass}>
+            Continue
+            <ChevronRight className="size-6" strokeWidth={3} />
+          </button>
+        )}
       </main>
     </div>
   );
