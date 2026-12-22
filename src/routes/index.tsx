@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Bitcoin, Check, ChevronLeft, ChevronRight, Headset } from "lucide-react";
 import { useState } from "react";
 
-import bankAsset from "@/assets/bank-building.png.asset.json";
-import walletAsset from "@/assets/deposit-wallet.png.asset.json";
-import wavesAsset from "@/assets/deposit-waves.png.asset.json";
+import bankUrl from "@/assets/bank-building.png";
+import walletUrl from "@/assets/deposit-wallet.png";
+import wavesUrl from "@/assets/deposit-waves.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,7 +39,7 @@ const methods = [
     id: "banking",
     title: "Banking",
     description: "Deposit via bank transfer",
-    image: bankAsset.url,
+    image: bankUrl,
   },
 ] satisfies ReadonlyArray<{ id: Method; image: string | null } & Record<string, unknown>>;
 
@@ -53,7 +53,7 @@ function DepositPage() {
     <div className="bg-background">
       <main className="relative mx-auto flex h-dvh min-h-[560px] w-full max-w-md flex-col overflow-hidden bg-background px-5 pb-6 pt-4 text-foreground">
         <img
-          src={wavesAsset.url}
+          src={wavesUrl}
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full select-none"
@@ -78,7 +78,7 @@ function DepositPage() {
         </header>
 
         <img
-          src={walletAsset.url}
+          src={walletUrl}
           alt="Wallet with a coin and a deposit arrow"
           width={1230}
           height={1278}
@@ -104,7 +104,7 @@ function DepositPage() {
                 role="radio"
                 aria-checked={active}
                 onClick={() => setSelected(id)}
-                className={`grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-3xl border-2 bg-card px-5 py-4 text-left ${
+                className={`grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-[2rem] border-2 bg-card px-5 py-4 text-left ${
                   active ? "border-primary" : "border-border"
                 }`}
               >
@@ -133,17 +133,13 @@ function DepositPage() {
           })}
         </div>
 
-        {selected === "crypto" ? (
-          <Link to="/deposit/crypto" className={continueClass}>
-            Continue
-            <ChevronRight className="size-6" strokeWidth={3} />
-          </Link>
-        ) : (
-          <button type="button" className={continueClass}>
-            Continue
-            <ChevronRight className="size-6" strokeWidth={3} />
-          </button>
-        )}
+        <Link
+          to={selected === "crypto" ? "/deposit/crypto" : "/deposit/banking"}
+          className={continueClass}
+        >
+          Continue
+          <ChevronRight className="size-6" strokeWidth={3} />
+        </Link>
       </main>
     </div>
   );

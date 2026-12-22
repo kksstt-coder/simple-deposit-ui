@@ -167,3 +167,91 @@
     color: var(--color-foreground);
   }
 }
+
+/* Banking Deposit theme: deep navy with gold and electric blue */
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-deep: var(--gold-deep);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-light: var(--brand-blue-light);
+  --color-navy-deep: var(--navy-deep);
+  --color-on-gold: var(--on-gold);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.875rem;
+  --navy-deep: oklch(0.16 0.08 265);
+  --gold: oklch(0.85 0.17 88);
+  --gold-light: oklch(0.93 0.13 97);
+  --gold-deep: oklch(0.76 0.17 72);
+  --brand-blue: oklch(0.58 0.22 262);
+  --brand-blue-light: oklch(0.72 0.15 255);
+  --on-gold: oklch(0.18 0.06 265);
+
+  --background: oklch(0.19 0.09 265);
+  --foreground: oklch(0.99 0 0);
+  --card: oklch(0.24 0.12 265);
+  --card-foreground: oklch(0.99 0 0);
+  --popover: oklch(0.22 0.11 265);
+  --popover-foreground: oklch(0.99 0 0);
+  --primary: var(--gold);
+  --primary-foreground: var(--on-gold);
+  --secondary: oklch(0.3 0.14 264);
+  --secondary-foreground: oklch(0.99 0 0);
+  --muted: oklch(0.26 0.1 265);
+  --muted-foreground: oklch(0.72 0.07 272);
+  --accent: oklch(0.36 0.17 264);
+  --accent-foreground: oklch(0.99 0 0);
+  --border: oklch(0.45 0.14 265 / 70%);
+  --input: oklch(0.45 0.14 265 / 70%);
+  --ring: var(--gold);
+
+  --gradient-card: linear-gradient(180deg, oklch(0.3 0.15 264) 0%, oklch(0.2 0.1 265) 55%, oklch(0.17 0.08 265) 100%);
+  --gradient-card-border: linear-gradient(120deg, var(--gold) 0%, var(--brand-blue) 22%, oklch(0.4 0.18 264) 55%, var(--brand-blue-light) 80%, var(--brand-blue) 100%);
+  --gradient-card-border-gold: linear-gradient(120deg, var(--gold) 0%, var(--gold-deep) 25%, var(--brand-blue) 55%, var(--brand-blue-light) 100%);
+  --gradient-field: linear-gradient(180deg, oklch(0.2 0.1 265), oklch(0.15 0.07 265));
+  --gradient-gold: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 45%, var(--gold-deep) 100%);
+  --gradient-blue-btn: linear-gradient(180deg, oklch(0.42 0.2 263), oklch(0.27 0.15 265));
+  --shadow-card: 0 0 14px -2px color-mix(in oklab, var(--brand-blue) 70%, transparent), inset 0 1px 0 color-mix(in oklab, var(--brand-blue-light) 30%, transparent);
+  --shadow-gold: 0 0 18px -2px color-mix(in oklab, var(--gold) 65%, transparent), inset 0 2px 0 color-mix(in oklab, white 55%, transparent), inset 0 -3px 0 color-mix(in oklab, var(--gold-deep) 80%, black);
+}
+
+@layer base {
+  body {
+    background-color: var(--navy-deep);
+    font-family: var(--font-sans);
+  }
+}
+
+@utility glow-card {
+  border: 1.5px solid transparent;
+  background: var(--gradient-card) padding-box, var(--gradient-card-border) border-box;
+  box-shadow: var(--shadow-card);
+}
+@utility glow-card-gold {
+  border: 1.5px solid transparent;
+  background: var(--gradient-card) padding-box, var(--gradient-card-border-gold) border-box;
+  box-shadow: var(--shadow-card);
+}
+@utility field-surface {
+  background: var(--gradient-field);
+}
+@utility gold-surface {
+  background: var(--gradient-gold);
+  box-shadow: var(--shadow-gold);
+}
+@utility gold-text {
+  background: var(--gradient-gold);
+  background-clip: text;
+  color: transparent;
+}
+@utility blue-btn {
+  background: var(--gradient-blue-btn);
+  box-shadow: 0 0 10px -2px var(--brand-blue), inset 0 1px 0 color-mix(in oklab, var(--brand-blue-light) 60%, transparent);
+}
+@utility gold-divider {
+  background: linear-gradient(90deg, transparent, var(--gold) 45%, var(--gold) 55%, transparent);
+}

@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DepositBankingRouteImport } from './routes/deposit.banking'
 import { Route as DepositCryptoRouteImport } from './routes/deposit.crypto'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DepositBankingRoute = DepositBankingRouteImport.update({
+  id: '/deposit/banking',
+  path: '/deposit/banking',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DepositCryptoRoute = DepositCryptoRouteImport.update({
@@ -25,27 +31,31 @@ const DepositCryptoRoute = DepositCryptoRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/deposit/banking': typeof DepositBankingRoute
   '/deposit/crypto': typeof DepositCryptoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/deposit/banking': typeof DepositBankingRoute
   '/deposit/crypto': typeof DepositCryptoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/deposit/banking': typeof DepositBankingRoute
   '/deposit/crypto': typeof DepositCryptoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/deposit/crypto'
+  fullPaths: '/' | '/deposit/banking' | '/deposit/crypto'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/deposit/crypto'
-  id: '__root__' | '/' | '/deposit/crypto'
+  to: '/' | '/deposit/banking' | '/deposit/crypto'
+  id: '__root__' | '/' | '/deposit/banking' | '/deposit/crypto'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DepositBankingRoute: typeof DepositBankingRoute
   DepositCryptoRoute: typeof DepositCryptoRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deposit/banking': {
+      id: '/deposit/banking'
+      path: '/deposit/banking'
+      fullPath: '/deposit/banking'
+      preLoaderRoute: typeof DepositBankingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/deposit/crypto': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DepositBankingRoute: DepositBankingRoute,
   DepositCryptoRoute: DepositCryptoRoute,
 }
 export const routeTree = rootRouteImport
